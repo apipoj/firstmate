@@ -1,0 +1,31 @@
+Host: Darwin
+Docker: OSType=linux Architecture=aarch64
+
+Native-Windows routes on PATH:
+wine absent
+wine64 absent
+pwsh absent
+qemu-system-x86_64 absent
+qemu-system-aarch64 absent
+
+Available Linux container tools:
+Linux
+/usr/bin/bash
+/usr/bin/git
+/usr/bin/flock
+claude absent
+herdr absent
+tmux absent
+jq absent
+
+Host Claude:
+2.1.333 (Claude Code)
+
+Credential environment presence only:
+ANTHROPIC_API_KEY=absent
+ANTHROPIC_AUTH_TOKEN=absent
+CLAUDE_CODE_OAUTH_TOKEN=absent
+
+Required Herdr lab prepare:
+fm-herdr-lab: fleet-state tripwire requires exactly one running default session
+prepare exit=1

@@ -1,0 +1,95 @@
+
+$ bin/fm-procevent-when.sh arm local-proof --interval 0.2 --stable 1 --deadline 30 --condition /bin/test -f {run-worktree}/.nm-test/portable.BvEH8a/trigger --action /usr/bin/touch {run-worktree}/.nm-test/portable.BvEH8a/action-ran
+armed: when-local-proof
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+
+$ bin/fm-procevent.sh ensure-listening when-local-proof
+
+$ bin/fm-procevent.sh list
+SOURCE                       ADAPTER      OWNER      PENDING
+when-local-proof             when         live       0
+
+$ cat {run-worktree}/.nm-test/portable.BvEH8a/state/procevent-inbox/when-local-proof.1.result
+when: when-local-proof
+status: fired
+detail: the condition held and the action exited 0
+condition_polls: 1
+action_exit: 0
+output:
+
+$ cat {run-worktree}/.nm-test/portable.BvEH8a/state/.wake-queue
+cat: {run-worktree}/.nm-test/portable.BvEH8a/state/.wake-queue: No such file or directory
+
+Diagnostic state after failed manual drive:
+{run-worktree}/.nm-test/portable.BvEH8a/claims:
+total 8
+drwx------@  3 apipoj  staff   96 Dec  2 15:55 .
+drwx------@ 10 apipoj  staff  320 Dec  2 15:55 ..
+-rw-------@  1 apipoj  staff  560 Dec  2 15:55 when-local-proof.claim
+
+{run-worktree}/.nm-test/portable.BvEH8a/state:
+total 0
+drwxr-xr-x@  5 apipoj  staff  160 Dec  2 15:55 .
+drwx------@ 10 apipoj  staff  320 Dec  2 15:55 ..
+drwx------@  6 apipoj  staff  192 Dec  2 15:55 procevent
+drwx------@  4 apipoj  staff  128 Dec  2 15:55 procevent-inbox
+drwx------@  5 apipoj  staff  160 Dec  2 15:55 when
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent-inbox:
+total 16
+drwx------@ 4 apipoj  staff  128 Dec  2 15:55 .
+drwxr-xr-x@ 5 apipoj  staff  160 Dec  2 15:55 ..
+-rw-------@ 1 apipoj  staff    5 Dec  2 15:55 when-local-proof.1.adapter
+-rw-------@ 1 apipoj  staff  130 Dec  2 15:55 when-local-proof.1.result
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent-inbox/when-local-proof.1.adapter
+when
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent-inbox/when-local-proof.1.result
+when: when-local-proof
+status: fired
+detail: the condition held and the action exited 0
+condition_polls: 1
+action_exit: 0
+output:
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent/when-local-proof.16777234-81055061.last-launch
+536610.937754
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent/when-local-proof.runner
+81441
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/procevent/when-local-proof.source
+adapter=when
+argc=3
+argv:
+{run-worktree}/bin/fm-procevent-when.sh
+run
+when-local-proof
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/when/when-local-proof.fired
+1796201755
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/when/when-local-proof.spec
+fm-when-spec-v1
+armed=1796201754
+interval=0.2
+stable=1
+deadline=30
+condition_timeout=60
+action_timeout=1800
+error_budget=3
+action_sha256=f63b07192f180955fe1566ff2d7c24db044b28aa38a6df4b714330f6ddc5eb83
+condition_argc=3
+action_argc=2
+argv:
+/bin/test
+-f
+{run-worktree}/.nm-test/portable.BvEH8a/trigger
+/usr/bin/touch
+{run-worktree}/.nm-test/portable.BvEH8a/action-ran
+
+{run-worktree}/.nm-test/portable.BvEH8a/state/when/when-local-proof.trust
+fm-when-trust-v1
+d3ce29f8cd75a443e9f2f36f96814588b665973748d49ecfc95cff8ba859d6df

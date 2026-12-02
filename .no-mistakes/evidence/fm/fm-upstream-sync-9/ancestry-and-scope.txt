@@ -1,0 +1,17 @@
+# ancestry + scope of fm/fm-upstream-sync-9 (head 8806287fb69c9d66d4b2ba8339a0cf241b6210b9)
+ancestor-of-head: fcb545e0e6d4871912cb4bdee8dc4370283380af
+ancestor-of-head: df3042ce
+ancestor-of-head: e8c2f13d
+ancestor-of-head: 943dfaba
+ancestor-of-head: 865424bed45f5de6eebeabb2de3ba21cade588d3
+first-parent: 8806287f fcb545e0
+commits since base: 5 (4 upstream + merge)
+upstream commits in 8bfcc883..865424be:
+865424be feat(bin): add opt-in async rewake for agy primary supervision (#8884)
+943dfaba fix(bin): start hc workers in Git Bash on native Windows (#8905)
+e8c2f13d feat: add opt-in Linux boot startup for Herdr primaries (#8909)
+df3042ce fix(bin): read the runner process group from the Git Bash ps table (#8908)
+files changed vs base:       31; identical file set to the 4 upstream commits: yes
+fork-only files present: bin/fm-bitbucket.sh tests/fm-bitbucket.test.sh
+fork Bitbucket docs section present: 1
+remote: https://github.com/apipoj/firstmate

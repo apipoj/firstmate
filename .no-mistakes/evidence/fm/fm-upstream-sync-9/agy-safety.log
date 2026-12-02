@@ -1,0 +1,12 @@
+Non-owner registration exit=1
+agy rewake: not registered - this session does not hold the home's session lock
+Channel remained byte-identical.
+discoverable owner identity without fd-8 secret refused
+Opt-out stopped the real rewaker pid=43688
+Durable synthetic wake retained:
+1796201833	3	check	lab-revocation	synthetic wake retained after revocation
+
+2026-12-02T15:53:41 registered local wake channel
+2026-12-02T15:53:45 run: started pid=64949 lock_pid=24161
+2026-12-02T15:54:41 run: delivered wake pid=64949
+2026-12-02T15:55:09 run: started pid=43688 lock_pid=24161

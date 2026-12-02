@@ -1,0 +1,31 @@
+/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+Platform: Linux a3feefa85cbe 7.0.14-linuxkit #1 SMP PREEMPT Mon Nov 16 18:31:34 UTC 2026 aarch64 GNU/Linux
+
+Malformed lock:
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+{run-worktree}/.nm-test/boot.0JZURq/bin/fm-primary-scope-lib.sh: line 28: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+refused: primary lock is unknown; inspect {run-worktree}/.nm-test/boot.0JZURq/state/.lock
+
+Concurrent activation:
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+{run-worktree}/.nm-test/boot.0JZURq/bin/fm-primary-scope-lib.sh: line 28: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+stand-down: boot activation already running
+
+Same-boot quarantine:
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+{run-worktree}/.nm-test/boot.0JZURq/bin/fm-primary-scope-lib.sh: line 28: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+refused: this boot already attempted a primary launch; inspect {run-worktree}/.nm-test/boot.0JZURq/config/monitoring-autostart/attempt
+
+Wrong home backend:
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+{run-worktree}/.nm-test/boot.0JZURq/bin/fm-primary-scope-lib.sh: line 28: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+home backend must be herdr
+
+Invalid session and relative home:
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+invalid Herdr session
+bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+home must be absolute
+
+Observed real Linux launcher refusals and stand-down without launching a primary or changing its lock/attempt.

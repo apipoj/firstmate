@@ -1,0 +1,15 @@
+agy-async present=False
+supervision-host present=False
+Synchronous Stop owner=27286:1796202085:29960
+Real watcher pid=27414
+
+Default synchronous wake result:
+queue bytes after model acknowledgement=0
+arm_pid=64982	watcher_pid=65037	origin=started	started_at=1796201625	ended_at=1796201680	exit_code=0	signal=none	reason=actionable-signal	beacon_age=1	lock_before=pid:65037|identity:Wed Dec  2 08:53:45 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none
+arm_pid=43806	watcher_pid=43896	origin=started	started_at=1796201709	ended_at=1796201834	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:43896|identity:Wed Dec  2 08:55:09 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none
+arm_pid=84231	watcher_pid=84297	origin=started	started_at=1796201906	ended_at=1796201907	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+arm_pid=47168	watcher_pid=47244	origin=started	started_at=1796201989	ended_at=1796202015	exit_code=0	signal=none	reason=actionable-signal	beacon_age=0	lock_before=pid:47244|identity:Wed Dec  2 08:59:49 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none
+arm_pid=97549	watcher_pid=97598	origin=started	started_at=1796202042	ended_at=1796202052	exit_code=143	signal=TERM	reason=arm-interrupted	beacon_age=0	lock_before=pid:97598|identity:Wed Dec  2 09:00:42 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none
+arm_pid=9880	watcher_pid=9960	origin=started	started_at=1796202062	ended_at=1796202062	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:none|identity:none	lock_after=pid:none|identity:none	successor=none
+arm_pid=27356	watcher_pid=27414	origin=started	started_at=1796202085	ended_at=1796202095	exit_code=0	signal=none	reason=actionable-signal	beacon_age=1	lock_before=pid:27414|identity:Wed Dec  2 09:01:25 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none
+arm_pid=64462	watcher_pid=64612	origin=started	started_at=1796202147	ended_at=1796202147	exit_code=0	signal=none	reason=actionable-check	beacon_age=0	lock_before=pid:64612|identity:Wed Dec  2 09:02:27 2026     bash {run-worktree}/bin/fm-watch.sh	lock_after=pid:none|identity:none	successor=none

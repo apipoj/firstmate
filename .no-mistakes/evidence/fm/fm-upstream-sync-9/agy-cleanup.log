@@ -1,0 +1,5 @@
+Scoped watcher stop exit=0
+watcher: none running
+Private tmux server stopped.
+Owned process identities checked={"24161": "Wed Dec  2 15:52:48 2026     ~/.local/bin/agy"}
+No recorded agy primary descendants remained running.

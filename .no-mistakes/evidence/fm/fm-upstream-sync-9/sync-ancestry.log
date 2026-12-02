@@ -1,0 +1,17 @@
+target=8806287fb69c9d66d4b2ba8339a0cf241b6210b9
+parents=fcb545e0e6d4871912cb4bdee8dc4370283380af 865424bed45f5de6eebeabb2de3ba21cade588d3
+subject=Merge commit '865424bed45f5de6eebeabb2de3ba21cade588d3' into fm/fm-upstream-sync-9
+ancestor=fcb545e0e6d4871912cb4bdee8dc4370283380af
+ancestor=df3042ce3cf52e823c7e475e8edf28bcf99fdc79
+ancestor=e8c2f13d861ff144832960705e213e092785b288
+ancestor=943dfabaea13ce0a6be715f3c1e360c7dd3355f1
+ancestor=865424bed45f5de6eebeabb2de3ba21cade588d3
+
+New commits relative to fork base:
+8806287f Merge commit '865424bed45f5de6eebeabb2de3ba21cade588d3' into fm/fm-upstream-sync-9
+865424be feat(bin): add opt-in async rewake for agy primary supervision (#8884)
+943dfaba fix(bin): start hc workers in Git Bash on native Windows (#8905)
+e8c2f13d feat: add opt-in Linux boot startup for Herdr primaries (#8909)
+df3042ce fix(bin): read the runner process group from the Git Bash ps table (#8908)
+
+Only the merge is outside the requested upstream tip and fork base.

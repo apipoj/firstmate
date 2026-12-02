@@ -1,0 +1,5 @@
+Stale watcher pid 80789 was confirmed absent before lab removal.
+No live processes executing this run worktree bin scripts remained.
+Disposable lab homes, sockets, scope marker, and driver files removed from worktree.
+Private tmux and hc cores stopped; all disposable Docker commands completed with --rm.
+Tracked and untracked worktree status is clean.

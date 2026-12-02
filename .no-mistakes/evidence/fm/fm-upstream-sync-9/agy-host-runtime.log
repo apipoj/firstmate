@@ -1,0 +1,23 @@
+Real attended agy host after channel recovery:
+host	46310	Wed Dec  2 08:59:48 2026     bash {run-worktree}/bin/fm-supervision-host.sh park
+arm	47168	Wed Dec  2 08:59:49 2026     bash {run-worktree}/bin/fm-watch-arm.sh
+1796201989	start	gen=host-46310-1796201989	primary=agy
+queue bytes=0
+
+After real host wake delivery:
+1796201989	start	gen=host-46310-1796201989	primary=agy
+1796202016	pass-through	attended	no supervision engine	signal: {run-worktree}/.nm-test/fm-lab.jrzVmF/state/live-task.status
+1796202042	start	gen=host-97411-1796202042	primary=agy
+2026-12-02T15:53:41 registered local wake channel
+2026-12-02T15:53:45 run: started pid=64949 lock_pid=24161
+2026-12-02T15:54:41 run: delivered wake pid=64949
+2026-12-02T15:55:09 run: started pid=43688 lock_pid=24161
+2026-12-02T15:58:26 run: started pid=84164 lock_pid=24161
+2026-12-02T15:58:27 run: wake delivery attempt 1/2 failed (rc=1) pid=84164
+2026-12-02T15:58:28 run: wake delivery attempt 2/2 failed (rc=1) pid=84164
+2026-12-02T15:58:28 run: wake delivery exhausted (2 attempts, last rc=1) pid=84164; channel cleared and failure recorded
+2026-12-02T15:59:31 registered local wake channel
+2026-12-02T15:59:48 run: started pid=46232 lock_pid=24161
+2026-12-02T16:00:18 run: delivered wake pid=46232
+2026-12-02T16:00:42 run: started pid=97373 lock_pid=24161
+queue bytes after handling=0

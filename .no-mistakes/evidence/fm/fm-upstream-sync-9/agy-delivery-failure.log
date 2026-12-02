@@ -1,0 +1,17 @@
+Injected unreachable loopback channel address into the disposable registration. Used real agy agentapi sends with two bounded attempts.
+2026-12-02T15:53:41 registered local wake channel
+2026-12-02T15:53:45 run: started pid=64949 lock_pid=24161
+2026-12-02T15:54:41 run: delivered wake pid=64949
+2026-12-02T15:55:09 run: started pid=43688 lock_pid=24161
+2026-12-02T15:58:26 run: started pid=84164 lock_pid=24161
+2026-12-02T15:58:27 run: wake delivery attempt 1/2 failed (rc=1) pid=84164
+2026-12-02T15:58:28 run: wake delivery attempt 2/2 failed (rc=1) pid=84164
+2026-12-02T15:58:28 run: wake delivery exhausted (2 attempts, last rc=1) pid=84164; channel cleared and failure recorded
+
+One-shot notice:
+background wake delivery failed after 2 attempts (last exit 1); wake channel cleared so the next turn re-registers; see state/.agy-rewake.log
+
+Durable queue retains original wake and adds delivery-failure wake:
+1796201833	3	check	lab-revocation	synthetic wake retained after revocation
+1796201908	4	check	agy-rewake-delivery	background wake delivery failed after 2 attempts (last exit 1); wake channel cleared so the next turn re-registers; see state/.agy-rewake.log
+

@@ -1,0 +1,51 @@
+
+$ bin/fm-procevent-when.sh arm local-proof --interval 0.2 --stable 1 --deadline 30 --condition /bin/test -f {run-worktree}/.nm-test/portable.yWFL7l/trigger --action /usr/bin/touch {run-worktree}/.nm-test/portable.yWFL7l/action-ran
+armed: when-local-proof
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+
+$ bin/fm-procevent.sh ensure-listening when-local-proof
+
+$ bin/fm-procevent.sh list
+SOURCE                       ADAPTER      OWNER      PENDING
+when-local-proof             when         live       0
+
+$ cat {run-worktree}/.nm-test/portable.yWFL7l/state/procevent-inbox/when-local-proof.1.result
+when: when-local-proof
+status: fired
+detail: the condition held and the action exited 0
+condition_polls: 1
+action_exit: 0
+output:
+
+$ cat {run-worktree}/.nm-test/portable.yWFL7l/state/.wake-queue
+1796201835	1	check	procevent:when-local-proof:1	check: procevent when when-local-proof 1
+
+$ bin/fm-procevent.sh classify {run-worktree}/.nm-test/portable.yWFL7l/state/procevent-inbox/when-local-proof.1.result
+fired
+
+$ bin/fm-procevent.sh handled when-local-proof 1
+handled: when-local-proof 1
+
+$ bin/fm-procevent.sh handled when-local-proof 1
+already-handled: when-local-proof 1
+
+$ bin/fm-procevent-when.sh arm cancel-proof --interval 0.2 --stable 1 --deadline 60 --condition /bin/test -f {run-worktree}/.nm-test/portable.yWFL7l/never --action /usr/bin/touch {run-worktree}/.nm-test/portable.yWFL7l/must-not-run
+armed: when-cancel-proof
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+
+$ bin/fm-procevent.sh ensure-listening when-cancel-proof
+
+$ bin/fm-procevent.sh list
+SOURCE                       ADAPTER      OWNER      PENDING
+when-cancel-proof            when         live       0
+
+$ bin/fm-procevent-when.sh retire cancel-proof
+retired: when-cancel-proof
+retired: when-cancel-proof
+
+$ bin/fm-procevent.sh list
+no sources registered
+
+Observed real local condition action, durable result, idempotent acknowledgement, and cancellation without the forbidden action.

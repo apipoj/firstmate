@@ -1,0 +1,9 @@
+Real agy version: 1.5.22
+Lab home: {run-worktree}/.nm-test/fm-lab.jrzVmF
+PTY geometry: 120x36
+Channel file mode: 0o600
+Wake queue bytes after model acknowledgement: 0
+2026-12-02T15:53:41 registered local wake channel
+2026-12-02T15:53:45 run: started pid=64949 lock_pid=24161
+2026-12-02T15:54:41 run: delivered wake pid=64949
+2026-12-02T15:55:09 run: started pid=43688 lock_pid=24161

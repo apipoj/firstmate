@@ -1,0 +1,71 @@
+
+$ bin/fm-procevent-when.sh arm local-proof --interval 0.2 --stable 1 --deadline 30 --condition /usr/bin/test -f {run-worktree}/.nm-test/portable.XIGG7k/trigger --action /usr/bin/touch {run-worktree}/.nm-test/portable.XIGG7k/action-ran
+armed: when-local-proof
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+
+$ bin/fm-procevent.sh ensure-listening when-local-proof
+
+$ bin/fm-procevent.sh list
+SOURCE                       ADAPTER      OWNER      PENDING
+when-local-proof             when         live       0
+
+Diagnostic state after failed manual drive:
+{run-worktree}/.nm-test/portable.XIGG7k/claims:
+total 0
+drwx------@ 2 apipoj  staff   64 Dec  2 15:54 .
+drwx------@ 9 apipoj  staff  288 Dec  2 15:54 ..
+
+{run-worktree}/.nm-test/portable.XIGG7k/state:
+total 24
+drwxr-xr-x@ 8 apipoj  staff  256 Dec  2 15:54 .
+drwx------@ 9 apipoj  staff  288 Dec  2 15:54 ..
+-rw-r--r--@ 1 apipoj  staff   89 Dec  2 15:54 .wake-queue
+-rw-r--r--@ 1 apipoj  staff    2 Dec  2 15:54 .wake-queue.seq
+-rw-------@ 1 apipoj  staff   40 Dec  2 15:54 .watcher-down
+drwx------@ 4 apipoj  staff  128 Dec  2 15:54 procevent
+drwx------@ 4 apipoj  staff  128 Dec  2 15:54 procevent-inbox
+drwx------@ 4 apipoj  staff  128 Dec  2 15:54 when
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/procevent-inbox:
+total 16
+drwx------@ 4 apipoj  staff  128 Dec  2 15:54 .
+drwxr-xr-x@ 8 apipoj  staff  256 Dec  2 15:54 ..
+-rw-------@ 1 apipoj  staff    5 Dec  2 15:54 when-local-proof.1.adapter
+-rw-------@ 1 apipoj  staff  154 Dec  2 15:54 when-local-proof.1.result
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/procevent-inbox/when-local-proof.1.adapter
+when
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/procevent-inbox/when-local-proof.1.result
+when: when-local-proof
+status: condition-error
+detail: the condition exited 127 on 3 consecutive polls; the action was not run
+condition_polls: 3
+output:
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/procevent/when-local-proof.16777234-81048820.last-launch
+536515.998283
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/when/when-local-proof.spec
+fm-when-spec-v1
+armed=1796201659
+interval=0.2
+stable=1
+deadline=30
+condition_timeout=60
+action_timeout=1800
+error_budget=3
+action_sha256=f63b07192f180955fe1566ff2d7c24db044b28aa38a6df4b714330f6ddc5eb83
+condition_argc=3
+action_argc=2
+argv:
+/usr/bin/test
+-f
+{run-worktree}/.nm-test/portable.XIGG7k/trigger
+/usr/bin/touch
+{run-worktree}/.nm-test/portable.XIGG7k/action-ran
+
+{run-worktree}/.nm-test/portable.XIGG7k/state/when/when-local-proof.trust
+fm-when-trust-v1
+2bf0e71d3c04b77c932141dccba1f0982816f4ed1423f3e3dd41778b67eef01c

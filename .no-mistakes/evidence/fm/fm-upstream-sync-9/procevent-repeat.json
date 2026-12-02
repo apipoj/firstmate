@@ -1,0 +1,46 @@
+{
+  "families": [
+    {
+      "count": 1,
+      "duration_ms": 41307,
+      "failed": 0,
+      "name": "pr-forge"
+    },
+    {
+      "count": 1,
+      "duration_ms": 396067,
+      "failed": 0,
+      "name": "standalone"
+    }
+  ],
+  "finished_at": "2026-12-02T09:04:32Z",
+  "run_id": "fm-test-run-1796201835375-35672",
+  "scripts": [
+    {
+      "duration_ms": 41307,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "pr-forge",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-bitbucket.test.sh"
+    },
+    {
+      "duration_ms": 396067,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "standalone",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-procevent.test.sh"
+    }
+  ],
+  "selection": "scripts;jobs=4",
+  "started_at": "2026-12-02T08:57:15Z",
+  "summary": {
+    "duration_ms": 437616,
+    "failed": 0,
+    "skipped_gate": 0,
+    "total": 2
+  }
+}

@@ -1,0 +1,24 @@
+
+$ hc --version
+hc 0.1.21
+
+$ fm_backend_hc_container_ensure
+fm-lab-nmcreated=fm-lab-nm:t1
+
+$ fm_backend_hc_cli fm-lab-nm get t1 --json
+{"address":"t1","argv":["/bin/zsh","-l"],"cols":200,"created_ms":1796201695543,"cwd":"{run-worktree}","die_with_parent":false,"exit_code":null,"finished_ms":null,"identity":"ghostty","keep":false,"labels":{"firstmate.home":"firstmate-5385eba2","firstmate.task":"fm-local","herdr.space":"fm-firstmate-5385eba2","herdr.tab":"firstmate-5385eba2-fm-local"},"name":null,"notify":false,"parent":null,"pid":33314,"reason":null,"reported":false,"rm":false,"rows":120,"screen":"exact","signal":null,"state":"live","status":null,"status_ms":null,"template":null,"title":"","turn":0}
+error: hc terminal for fm-local already exists in session 'fm-lab-nm'
+
+$ fm_backend_hc_send_text_line fm-lab-nm:t1 printf\ \"HCLIVE_%s\\\\n\"\ \"COMMAND_OK\" fm-local
+printf "HCLIVE_%s\\n" "COMMAND_OK"%                                                                                                                                                                     apipoj@Apipojs-MacBook-Pro 01M8TYJWEWERK9T401T1SYEJMF % printf "HCLIVE_%s\\n" "COMMAND_OK"
+HCLIVE_COMMAND_OK
+apipoj@Apipojs-MacBook-Pro 01M8TYJWEWERK9T401T1SYEJMF %
+error: hc terminal fm-lab-nm:t1 does not carry this task's labels; refusing to close it
+
+$ fm_backend_hc_cli fm-lab-nm get t1 --json
+{"address":"t1","argv":["/bin/zsh","-l"],"cols":200,"created_ms":1796201695543,"cwd":"{run-worktree}","die_with_parent":false,"exit_code":null,"finished_ms":null,"foreground":{"argv":["/bin/zsh","-l"],"cwd":"{run-worktree}","name":"zsh","pid":33314},"identity":"ghostty","keep":false,"labels":{"firstmate.home":"firstmate-5385eba2","firstmate.task":"fm-local","herdr.space":"fm-firstmate-5385eba2","herdr.tab":"firstmate-5385eba2-fm-local"},"name":null,"notify":false,"parent":null,"pid":33314,"reason":null,"reported":false,"rm":false,"rows":120,"screen":"exact","signal":null,"state":"live","status":null,"status_ms":null,"template":null,"title":"","turn":0}
+
+$ fm_backend_hc_kill fm-lab-nm:t1 '' fm-local
+
+$ fm_backend_hc_endpoint_state fm-lab-nm:t1 fm-local
+{"stopped":true}

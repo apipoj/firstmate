@@ -1,0 +1,16 @@
+ok - Bitbucket pull request URLs parse strictly to the bitbucket identity
+ok - Bitbucket pull request states map onto OPEN, MERGED, and CLOSED
+ok - a Bitbucket pull request read expands its short head to the full commit
+ok - Bitbucket build statuses are read across pages and never off the API host
+ok - Bitbucket failures name the status, missing scope, or missing variable
+ok - the shared record reader reads a Bitbucket pull request's state
+ok - the Bitbucket merge poll wakes only on an exact merged read
+ok - arming a Bitbucket pull request records the URL without a head, refuses drafts, and needs credentials
+ok - a green Bitbucket pull request merges with squash by default and is read back merged
+ok - any build status other than SUCCESSFUL refuses a Bitbucket merge before it is attempted
+ok - a head that moves before the Bitbucket merge call refuses the merge
+ok - a Bitbucket merge honours --expected-head and refuses a different live head before the merge call
+ok - a Bitbucket merge refusal is surfaced in its own words and never reported landed
+ok - an accepted Bitbucket merge that is not yet landed exits non-success and leaves the poll armed
+ok - a Bitbucket merge is refused before the POST while an away record exists
+ok - a Bitbucket merge refuses foreign arguments and missing credentials before recording anything

@@ -1,0 +1,11 @@
+
+$ bin/fm-procevent-when.sh arm local-proof --interval 0.2 --stable 1 --deadline 30 --condition /usr/bin/test -f {run-worktree}/.nm-test/portable.RSB9Es/trigger --action /usr/bin/touch {run-worktree}/.nm-test/portable.RSB9Es/action-ran
+armed: when-local-proof
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+reminder: deterministic, safe, reversible actions only; judgment and destructive actions stay on the wake-and-decide path
+
+$ bin/fm-procevent.sh ensure-listening when-local-proof
+
+$ bin/fm-procevent.sh list
+SOURCE                       ADAPTER      OWNER      PENDING
+when-local-proof             when         live       0
