@@ -566,9 +566,8 @@ Antigravity runs Stop hooks synchronously.
 By default, `bin/fm-turnend-guard-agy.sh` parks the Stop hook on a tracked child (`bin/fm-watch-arm.sh`, or `bin/fm-supervision-host.sh park` on a home that runs the supervision host) under the 28800s hook timeout, following the [Cursor park](#cursor-park).
 When a home opts in with `config/agy-async` (see [`docs/configuration.md`](configuration.md#harness-restrictions-and-credentials)), `bin/fm-turnend-guard-agy.sh` returns promptly by handing watcher ownership to `bin/fm-agy-rewake.sh`, which delivers actionable wakes back into the same conversation through Antigravity's local agent API.
 Because only tool commands receive the API credentials, channel registration requires one tool command in the lock-owning conversation, stored under `state/` with mode 0600.
-The rewaker gives up `state/.agy-rewake.pid` before each send attempt so the handling turn's Stop hook starts the next cycle immediately on success.
-Failed or timed-out sends retry with bounded backoff while keeping the wake durable in `state/.wake-queue`; if retries are exhausted while the session is still owned, the rewaker queues a durable `agy-rewake-delivery` check wake, records a one-shot notice for the next Stop hook, and clears the channel and ask marker so the next turn end re-prompts registration with the failure visible.
-In a home that runs the supervision host, the detached host has no agy process ancestry, so the rewaker hands it the lock owner pid and identity the Stop hook verified plus the per-registration secret from that 0600 channel file; `fm_session_lock_agy_delegate` in `bin/fm-session-lock-lib.sh` owns that check and grants nothing without `config/agy-async` or for the discoverable pid and identity alone.
+The [rewaker header](../bin/fm-agy-rewake.sh) owns cycle handoff, delivery retries, and failure recovery.
+In a home that runs the supervision host, detached ownership requires the secret-bound delegate described by `fm_session_lock_agy_delegate` in [`bin/fm-session-lock-lib.sh`](../bin/fm-session-lock-lib.sh); the discoverable owner pid and identity alone grant no authority.
 The Stop hook's header owns its lock checks, turn bounds, and synchronous park behavior.
 See the [Antigravity supervision protocol](supervision-protocols/agy.md) for handling the next turn.
 

@@ -6,11 +6,13 @@
 # bin/fm-lock.sh uses it to acquire and inspect state/.lock and its
 # state/.lock-session sidecar; bin/fm-claude-stop-autoarm.sh uses it to prove a
 # Stop hook fires inside the lock-owning primary session before it may arm or
-# rewake. Two signals decide ownership, either one sufficient: the recorded pid
+# rewake. Ordinary ownership uses either of two signals: the recorded pid
 # is a member of this process's contiguous harness ancestry, or the trusted
 # Claude session id below matches the id recorded beside a live lock. Neither
 # signal ever fails open: no id, no sidecar, an untrusted id, or a different
 # recorded id leaves the ancestry verdict exactly as it was.
+# Detached agy supervision uses the separate secret-bound path documented at
+# fm_session_lock_agy_delegate below.
 # A second decision is owned here too: fm_session_lock_pid_blocks_reclaim
 # answers whether a recorded owner may be reclaimed, so recovery callers
 # delegate that question instead of re-deriving liveness from the fields.
@@ -955,18 +957,20 @@ fm_session_lock_agy_delegate() {  # <state> <lock-pid>
   [ "$(fm_session_pid_identity "$pid" 2>/dev/null)" = "$identity" ]
 }
 
-# True when state dir $1 holds a session lock that this process's session owns:
-# the recorded pid is ANY harness ancestor of the current process, or the lock
-# was recorded by this same trusted Claude session and its recorded pid is still
-# a live harness. Membership is the honest ancestry test, because the lock owner
+# True when state dir $1 holds a session lock that this process's session owns.
+# See fm_session_lock_agy_delegate above for detached agy ownership. The ordinary
+# path requires the recorded pid to be ANY harness ancestor of the current
+# process, or the lock to have been recorded by this same trusted Claude session
+# with its recorded pid still a live harness. Membership is the honest ancestry
+# test, because the lock owner
 # sits at an unknown depth in a contiguous Claude run - it is the outermost pid
 # when the hook fires inside the session's own nested worker chain, and an inner
 # pid when a harness-named daemon parents the session. The same-session path
 # requires the recorded pid alive so that a dead one is reclaimed through
 # bin/fm-lock.sh's ordinary stale-owner path, which refreshes line 1, rather than
-# silently owned with a dead anchor. A missing lock, a malformed lock, a lock
-# held by a harness outside this ancestry under another (or no) session id, or
-# an ancestry that cannot be resolved all fail closed.
+# silently owned with a dead anchor. On this path, a missing lock, a malformed
+# lock, a lock held by a harness outside this ancestry under another (or no)
+# session id, or an ancestry that cannot be resolved all fail closed.
 fm_session_lock_owned_by_self() {
   local state=$1 lock_pid pids
   lock_pid=$(cat "$state/.lock" 2>/dev/null || true)
