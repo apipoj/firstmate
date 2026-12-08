@@ -1,0 +1,51 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live/agy-trust/home
+{run-worktree}/.test-phase/live/agy-trust/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live/agy-trust/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/agy-trust/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/agy-trust/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/agy-trust/project worktree add -q -b worker {run-worktree}/.test-phase/live/agy-trust/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/agy-trust/worker rev-parse HEAD
+767fbf7495b7a90291a416c0a58df3ec602e6a5c
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/agy-trust/worker update-ref refs/remotes/origin/main 767fbf7495b7a90291a416c0a58df3ec602e6a5c
+[exit=0]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/worker-link {run-worktree}/.test-phase/live/agy-trust/project
+trusted: {run-worktree}/.test-phase/live/agy-trust/worker-link ({run-worktree}/.test-phase/live/agy-trust/worker)
+[exit=0]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/worker-link {run-worktree}/.test-phase/live/agy-trust/project
+trusted: {run-worktree}/.test-phase/live/agy-trust/worker-link ({run-worktree}/.test-phase/live/agy-trust/worker)
+[exit=0]
+$ git init -q {run-worktree}/.test-phase/live/agy-trust/unrelated
+[exit=0]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/project {run-worktree}/.test-phase/live/agy-trust/project
+error: refusing to pre-register agy trust: '{run-worktree}/.test-phase/live/agy-trust/project' is a primary checkout, not an isolated worktree
+[exit=1]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/worker/subdir {run-worktree}/.test-phase/live/agy-trust/project
+error: refusing to pre-register agy trust: '{run-worktree}/.test-phase/live/agy-trust/worker/subdir' is not a worktree root (its root is '{run-worktree}/.test-phase/live/agy-trust/worker')
+[exit=1]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/unrelated {run-worktree}/.test-phase/live/agy-trust/project
+error: refusing to pre-register agy trust: '{run-worktree}/.test-phase/live/agy-trust/unrelated' is a primary checkout, not an isolated worktree
+[exit=1]
+$ bash bin/fm-agy-trust.sh {run-worktree}/.test-phase/live/agy-trust/user {run-worktree}/.test-phase/live/agy-trust/project
+error: refusing to pre-register agy trust: '{run-worktree}/.test-phase/live/agy-trust/user' is the home directory, not a worktree
+[exit=1]
+Persisted Antigravity settings JSON (synthetic isolated HOME):
+{
+  "trustedWorkspaces": [
+    "/synthetic/preserved",
+    "{run-worktree}/.test-phase/live/agy-trust/worker-link",
+    "{run-worktree}/.test-phase/live/agy-trust/worker"
+  ],
+  "model": "synthetic-model",
+  "feature": {
+    "enabled": true
+  }
+}
+Observed: repeated registration was idempotent; primary, subdirectory, unrelated repository, and HOME were rejected without changing the store.

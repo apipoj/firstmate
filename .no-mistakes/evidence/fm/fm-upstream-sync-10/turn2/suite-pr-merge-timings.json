@@ -1,0 +1,31 @@
+{
+  "families": [
+    {
+      "count": 1,
+      "duration_ms": 760540,
+      "failed": 0,
+      "name": "pr-forge"
+    }
+  ],
+  "finished_at": "2026-12-08T04:17:05Z",
+  "run_id": "fm-test-run-1796702664941-16224",
+  "scripts": [
+    {
+      "duration_ms": 760540,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "pr-forge",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-pr-merge.test.sh"
+    }
+  ],
+  "selection": "scripts;jobs=1",
+  "started_at": "2026-12-08T04:04:24Z",
+  "summary": {
+    "duration_ms": 760612,
+    "failed": 0,
+    "skipped_gate": 0,
+    "total": 1
+  }
+}

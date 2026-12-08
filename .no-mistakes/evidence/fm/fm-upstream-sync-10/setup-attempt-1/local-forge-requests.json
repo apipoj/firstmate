@@ -1,0 +1,182 @@
+[
+  {
+    "scenario": "dotenv-file",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-file",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-env-wins",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-env-wins",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e63ad1e75d059ca4c748b86688dd7/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "POST",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5/merge",
+    "auth_matches_synthetic_credentials": true,
+    "body": {
+      "merge_strategy": "squash",
+      "close_source_branch": false
+    }
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/a7e7d375fb5e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/5a1850d7e267",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/5a1850d7e267",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/5a1850d7e267afeb3c3bb23b6df19f08860605f7/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/dbd93fc0ee23",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/dddddddddddd",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/dddddddddddddddddddddddddddddddddddddddd/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "server_error": "SSLError(1, '[SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1082)')",
+    "trace": "Traceback (most recent call last):\n  File \"{run-worktree}/.test-phase/live_cli.py\", line 92, in handle\n    conn=CTX.wrap_socket(self.connection,server_side=True)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 455, in wrap_socket\n    return self.sslsocket_class._create(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sock=sock,\n        ^^^^^^^^^^\n    ...<5 lines>...\n        session=session\n        ^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 1076, in _create\n    self.do_handshake()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 1372, in do_handshake\n    self._sslobj.do_handshake()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\nssl.SSLError: [SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1082)\n"
+  },
+  {
+    "server_error": "SSLError(1, '[SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1082)')",
+    "trace": "Traceback (most recent call last):\n  File \"{run-worktree}/.test-phase/live_cli.py\", line 92, in handle\n    conn=CTX.wrap_socket(self.connection,server_side=True)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 455, in wrap_socket\n    return self.sslsocket_class._create(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        sock=sock,\n        ^^^^^^^^^^\n    ...<5 lines>...\n        session=session\n        ^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 1076, in _create\n    self.do_handshake()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py\", line 1372, in do_handshake\n    self._sslobj.do_handshake()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\nssl.SSLError: [SSL: SSLV3_ALERT_BAD_CERTIFICATE] ssl/tls alert bad certificate (_ssl.c:1082)\n"
+  }
+]

@@ -1,0 +1,6 @@
+$ git show --no-patch --format=%H%n%P%n%s HEAD
+a6ac29e8b93bec2ddf09d1c8d11b074a28f63007
+7f535e408c785afd4a3e3677738ba7a3021f534a ac3e1a565c58ea5082fb3afb80733af482194bc7
+Merge commit 'ac3e1a565c58ea5082fb3afb80733af482194bc7' into fm/fm-upstream-sync-10
+$ git rev-list --count HEAD^1..HEAD^2
+48

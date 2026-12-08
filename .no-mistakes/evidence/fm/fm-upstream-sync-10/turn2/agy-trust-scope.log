@@ -1,0 +1,51 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create /tmp/fm-live.SgMfeN/live-all/agy-trust/home
+/tmp/fm-live.SgMfeN/live-all/agy-trust/home
+[exit=0]
+$ git init -q -b main /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/agy-trust/project add demo.txt
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/agy-trust/project commit -qm fixture
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/agy-trust/project worktree add -q -b worker /tmp/fm-live.SgMfeN/live-all/agy-trust/worker
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/agy-trust/worker rev-parse HEAD
+fd922c4ed8323ee3405727348b1bf404d03d413e
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/agy-trust/worker update-ref refs/remotes/origin/main fd922c4ed8323ee3405727348b1bf404d03d413e
+[exit=0]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/worker-link /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+trusted: /tmp/fm-live.SgMfeN/live-all/agy-trust/worker-link (/private/tmp/fm-live.SgMfeN/live-all/agy-trust/worker)
+[exit=0]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/worker-link /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+trusted: /tmp/fm-live.SgMfeN/live-all/agy-trust/worker-link (/private/tmp/fm-live.SgMfeN/live-all/agy-trust/worker)
+[exit=0]
+$ git init -q /tmp/fm-live.SgMfeN/live-all/agy-trust/unrelated
+[exit=0]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/project /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+error: refusing to pre-register agy trust: '/private/tmp/fm-live.SgMfeN/live-all/agy-trust/project' is a primary checkout, not an isolated worktree
+[exit=1]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/worker/subdir /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+error: refusing to pre-register agy trust: '/private/tmp/fm-live.SgMfeN/live-all/agy-trust/worker/subdir' is not a worktree root (its root is '/private/tmp/fm-live.SgMfeN/live-all/agy-trust/worker')
+[exit=1]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/unrelated /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+error: refusing to pre-register agy trust: '/private/tmp/fm-live.SgMfeN/live-all/agy-trust/unrelated' is a primary checkout, not an isolated worktree
+[exit=1]
+$ bash bin/fm-agy-trust.sh /tmp/fm-live.SgMfeN/live-all/agy-trust/user /tmp/fm-live.SgMfeN/live-all/agy-trust/project
+error: refusing to pre-register agy trust: '/private/tmp/fm-live.SgMfeN/live-all/agy-trust/user' is the home directory, not a worktree
+[exit=1]
+Persisted Antigravity settings JSON (synthetic isolated HOME):
+{
+  "trustedWorkspaces": [
+    "/synthetic/preserved",
+    "/tmp/fm-live.SgMfeN/live-all/agy-trust/worker-link",
+    "/private/tmp/fm-live.SgMfeN/live-all/agy-trust/worker"
+  ],
+  "model": "synthetic-model",
+  "feature": {
+    "enabled": true
+  }
+}
+Observed: repeated registration was idempotent; primary, subdirectory, unrelated repository, and HOME were rejected without changing the store.

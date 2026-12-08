@@ -1,0 +1,2 @@
+docs/configuration.md headings= 189 links-problems= 0
+docs/scripts.md headings= 1 links-problems= 0

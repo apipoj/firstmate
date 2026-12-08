@@ -1,0 +1,81 @@
+[
+  {
+    "scenario": "bb-drift",
+    "requests": 7,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "bb-green",
+    "requests": 10,
+    "bitbucket_merge_posts": [
+      {
+        "merge_strategy": "squash",
+        "close_source_branch": false
+      }
+    ],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "requests": 5,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "bb-red",
+    "requests": 5,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "dotenv-env-wins",
+    "requests": 2,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "dotenv-file",
+    "requests": 2,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "gh-current-failure",
+    "requests": 4,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "gh-head-mismatch",
+    "requests": 4,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "gh-push-race",
+    "requests": 10,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [
+      "2ab0c0a31c08e604fb616ad9a218fbd3858d316a"
+    ],
+    "all_bitbucket_auth_matches": true
+  },
+  {
+    "scenario": "gh-superseded",
+    "requests": 9,
+    "bitbucket_merge_posts": [],
+    "github_merge_mutation_pins": [
+      "6bc48b1ae14bb708c2aae6568e860e07d3aaf124"
+    ],
+    "all_bitbucket_auth_matches": true
+  }
+]

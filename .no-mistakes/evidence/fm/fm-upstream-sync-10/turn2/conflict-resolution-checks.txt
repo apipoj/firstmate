@@ -1,0 +1,20 @@
+== fork entries retained in resolved docs/scripts.md and docs/configuration.md (HEAD) ==
+65:| [`fm-agy-rewake.sh`](../bin/fm-agy-rewake.sh) | Deliver opt-in background supervision wakes to an Antigravity primary conversation |
+168:| `fm-bitbucket.sh`        | Own Bitbucket Cloud pull request access through the REST API: credentials, state, head, build statuses, and the merge call |
+2898:BITBUCKET_EMAIL=       # the Atlassian account email that owns the token
+2899:BITBUCKET_API_TOKEN=   # an Atlassian API token for Bitbucket
+3918:BITBUCKET_EMAIL=   # Bitbucket Cloud pull request access, from .env or environment (docs/configuration.md "Bitbucket Cloud pull requests")
+3919:BITBUCKET_API_TOKEN=   # Atlassian API token paired with BITBUCKET_EMAIL
+1666:Create the empty, home-local `config/agy-async` file to opt an agy primary or persistent secondmate home into the d
+1667:The feature is off when `config/agy-async` is absent, is not inherited by secondmate homes, and removing the file r
+== conflict markers in tracked files ==
+(none above = clean)
+== fm-env-lib mail poll budget + bitbucket both documented ==
+# This file is the single owner of the one-key .env read: the Relay pairing
+# token (bin/fm-x-lib.sh and its callers), dispatch provider settings,
+# optional typesafe.ai, OpenRouter, System One-host, or OpenAI dispatch keys
+# (bin/fm-dispatch-resolve.sh), Bitbucket Cloud credentials
+# (bin/fm-bitbucket.sh), and the standing mail check poll budget
+# (bin/fm-mail-check.sh) resolve through fmx_env_get, so $FM_HOME/.env
+# uses one parsing rule.
+# (bin/fm-mail.sh loads its whole .env block itself under the same env-wins

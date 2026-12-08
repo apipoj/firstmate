@@ -1,0 +1,54 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create /tmp/fm-live.SgMfeN/live-all/bb-green/home
+/tmp/fm-live.SgMfeN/live-all/bb-green/home
+[exit=0]
+$ git init -q -b main /tmp/fm-live.SgMfeN/live-all/bb-green/project
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-green/project add demo.txt
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-green/project commit -qm fixture
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-green/project worktree add -q -b worker /tmp/fm-live.SgMfeN/live-all/bb-green/worker
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-green/worker rev-parse HEAD
+6710cebeef073fc4cdb0ec84d8706b1d51dc127a
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-green/worker update-ref refs/remotes/origin/main 6710cebeef073fc4cdb0ec84d8706b1d51dc127a
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head 6710cebeef073fc4cdb0ec84d8706b1d51dc127a
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://bitbucket.org/lab/fork/pull-requests/5 is open and not a draft, with 1 successful build status(es) at head 6710cebeef073fc4cdb0ec84d8706b1d51dc127a
+verified: https://bitbucket.org/lab/fork/pull-requests/5 is merged (state=MERGED)
+[exit=0]
+Persisted task metadata:
+window=fm-task-lab
+worktree=/tmp/fm-live.SgMfeN/live-all/bb-green/worker
+project=/tmp/fm-live.SgMfeN/live-all/bb-green/project
+kind=ship
+mode=no-mistakes
+pr=https://bitbucket.org/lab/fork/pull-requests/5
+Persisted task-lab.merge-authority:
+fm-merge-authority-v1
+bitbucket
+bitbucket.org
+lab/fork
+5
+attended
+Persisted task-lab.pr-poll-merge-notified:
+fm-pr-poll-merge-notified-v1
+bitbucket
+bitbucket.org
+lab/fork
+5
+Persisted .wake-queue.seq:
+1
+Persisted .wake-queue:
+1796702763	1	check	merged-task-lab-https://bitbucket.org/lab/fork/pull-requests/5	check: merge landed: task-lab https://bitbucket.org/lab/fork/pull-requests/5

@@ -1,0 +1,55 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live-github/gh-superseded/home
+{run-worktree}/.test-phase/live-github/gh-superseded/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live-github/gh-superseded/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project worktree add -q -b worker {run-worktree}/.test-phase/live-github/gh-superseded/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/worker rev-parse HEAD
+a64b77e26b36ebafb9f05b1372aeedb40b80e08b
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/worker update-ref refs/remotes/origin/main a64b77e26b36ebafb9f05b1372aeedb40b80e08b
+[exit=0]
+$ gh config get http_unix_socket
+{run-worktree}/.v.sock
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://github.com/lab/fork/pull/5 --expected-head a64b77e26b36ebafb9f05b1372aeedb40b80e08b
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://github.com/lab/fork/pull/5 is open and mergeable, with every unwaived required check reported and every unwaived check green at head a64b77e26b36ebafb9f05b1372aeedb40b80e08b
+struct field for "pullRequest" doesn't exist in any of 1 places to unmarshal
+actionable: the merge command for https://github.com/lab/fork/pull/5 failed, but the pull request reads back as state=MERGED, merged=true, isInMergeQueue=false
+[exit=1]
+Traceback (most recent call last):
+  File "{run-worktree}/.test-phase/live_cli.py", line 163, in note
+    try:fn();RESULTS.append({'name':name,'result':'pass'})
+        ~~^^
+  File "{run-worktree}/.test-phase/live_cli.py", line 221, in gh_merge
+    r=run(cmd,env,expect=0 if mode=='superseded' else 1,timeout=120)
+  File "{run-worktree}/.test-phase/live_cli.py", line 15, in run
+    if expect is not None and r.returncode!=expect: raise AssertionError(f'{cmd[0]} exit {r.returncode}, expected {expect}: {r.stdout}')
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: bash exit 1, expected 0: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://github.com/lab/fork/pull/5 is open and mergeable, with every unwaived required check reported and every unwaived check green at head a64b77e26b36ebafb9f05b1372aeedb40b80e08b
+struct field for "pullRequest" doesn't exist in any of 1 places to unmarshal
+actionable: the merge command for https://github.com/lab/fork/pull/5 failed, but the pull request reads back as state=MERGED, merged=true, isInMergeQueue=false
+

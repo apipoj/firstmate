@@ -1,0 +1,6 @@
+{"name": "credential-resolution", "result": "pass"}
+{"name": "bitbucket-green-merge", "result": "pass"}
+{"name": "bitbucket-head-and-check-guards", "result": "pass"}
+{"name": "github-current-check-and-head-guards", "result": "pass"}
+{"name": "agy-trust-scope", "result": "pass"}
+Local TLS proxy stopped and joined.

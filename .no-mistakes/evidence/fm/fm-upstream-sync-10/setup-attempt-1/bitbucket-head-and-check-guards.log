@@ -1,0 +1,77 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live/bb-mismatch/home
+{run-worktree}/.test-phase/live/bb-mismatch/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live/bb-mismatch/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-mismatch/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-mismatch/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-mismatch/project worktree add -q -b worker {run-worktree}/.test-phase/live/bb-mismatch/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-mismatch/worker rev-parse HEAD
+5a1850d7e267afeb3c3bb23b6df19f08860605f7
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-mismatch/worker update-ref refs/remotes/origin/main 5a1850d7e267afeb3c3bb23b6df19f08860605f7
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://bitbucket.org/lab/fork/pull-requests/5
+  - the live head is "5a1850d7e267afeb3c3bb23b6df19f08860605f7", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+[exit=1]
+Observed: refused and localhost forge received zero merge POSTs.
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live/bb-drift/home
+{run-worktree}/.test-phase/live/bb-drift/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live/bb-drift/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-drift/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-drift/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-drift/project worktree add -q -b worker {run-worktree}/.test-phase/live/bb-drift/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-drift/worker rev-parse HEAD
+dbd93fc0ee23d9df2440da9a60ef3883b3669306
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live/bb-drift/worker update-ref refs/remotes/origin/main dbd93fc0ee23d9df2440da9a60ef3883b3669306
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head dbd93fc0ee23d9df2440da9a60ef3883b3669306
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://bitbucket.org/lab/fork/pull-requests/5
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head dbd93fc0ee23d9df2440da9a60ef3883b3669306
+[exit=1]
+Traceback (most recent call last):
+  File "{run-worktree}/.test-phase/live_cli.py", line 112, in note
+    try:fn();RESULTS.append({'name':name,'result':'pass'})
+        ~~^^
+  File "{run-worktree}/.test-phase/live_cli.py", line 153, in bb_guards
+    assert phrase.lower() in r.stdout.lower(),r.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://bitbucket.org/lab/fork/pull-requests/5
+  - the live head is "dddddddddddddddddddddddddddddddddddddddd", not the expected head dbd93fc0ee23d9df2440da9a60ef3883b3669306
+

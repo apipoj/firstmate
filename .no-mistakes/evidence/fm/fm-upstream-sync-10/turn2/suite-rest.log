@@ -1,0 +1,184 @@
+FM_TEST_BEGIN 2026-12-08T04:04:24Z tests/fm-bitbucket.test.sh family=pr-forge expected_gate_skip=none
+ok - Bitbucket pull request URLs parse strictly to the bitbucket identity
+ok - Bitbucket pull request states map onto OPEN, MERGED, and CLOSED
+ok - a Bitbucket pull request read expands its short head to the full commit
+ok - Bitbucket build statuses are read across pages and never off the API host
+ok - Bitbucket failures name the status, missing scope, or missing variable
+ok - the shared record reader reads a Bitbucket pull request's state
+ok - the Bitbucket merge poll wakes only on an exact merged read
+ok - arming a Bitbucket pull request records the URL without a head, refuses drafts, and needs credentials
+ok - a green Bitbucket pull request merges with squash by default and is read back merged
+ok - any build status other than SUCCESSFUL refuses a Bitbucket merge before it is attempted
+ok - a head that moves before the Bitbucket merge call refuses the merge
+ok - a Bitbucket merge honours --expected-head and refuses a different live head before the merge call
+ok - a Bitbucket merge refusal is surfaced in its own words and never reported landed
+ok - an accepted Bitbucket merge that is not yet landed exits non-success and leaves the poll armed
+ok - a Bitbucket merge is refused before the POST while an away record exists
+ok - a Bitbucket merge refuses foreign arguments and missing credentials before recording anything
+FM_TEST_END 2026-12-08T04:05:23Z tests/fm-bitbucket.test.sh exit=0 duration_ms=58313 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:05:23Z tests/fm-agy-harness.test.sh family=pure-contract-unit expected_gate_skip=none
+ok - fm-harness.sh: ancestry detects a natively-named agy command
+ok - fm-harness.sh: ancestry detects the antigravity command name
+ok - fm-harness.sh: ancestry rejects unrelated agy mentions
+ok - fm-harness.sh: no inherited launcher marker claims the agy identity
+ok - fm-control-lib: agy mechanics are Escape once, no clear key, and /quit
+ok - fm-busy-lib: only the pinned esc-to-cancel row carries the agy busy verdict
+ok - fm-composer-lib: agy delivery signatures never cross harnesses
+ok - fm-busy-lib: agy classifies busy on its marker and unknown without it
+ok - bin/fm-agent-process-lib.sh: agy is an agent, fragments are not
+ok - herdr exit detection: done with a live registry and an agy process view stays live and refuses replacement
+ok - herdr exit detection: a registered status over a shell-only pane is stale-agent and still refuses closing
+ok - herdr exit detection: a registered pane with an agy foreground stays live however its shell ranks
+ok - herdr exit detection: only a positively unregistered pane is agent-free
+ok - herdr exit detection: malformed and failed reads stay unknown
+ok - fm-spawn: agy launch carries brief, model, effort, and autonomy with cleared markers
+ok - fm-spawn: agy omits xhigh from the launch but records it in task metadata
+not ok - an unlisted agy model should refuse the spawn
+FM_TEST_END 2026-12-08T04:05:42Z tests/fm-agy-harness.test.sh exit=1 duration_ms=18779 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:05:42Z tests/fm-agy-primary.test.sh family=watcher-wake-lock expected_gate_skip=none
+1..19
+ok - .agents/hooks.json: valid JSON and hook commands resolve from both .agents/ and repo root
+warning: re-init: ignored --initial-branch=main
+ok - fm-sessionstart-agy: runs in primary and seeded secondmate homes, stands down with {} in crewmate worktree
+ok - fm-turnend-guard-agy: actionable arm close returns continue decision and resets turnend-blocks
+ok - fm-turnend-guard-agy: an opted-in home parks on the supervision host with the agy pin
+ok - fm-turnend-guard-agy: park timeout stops the arm and returns continue with [supervision-park]
+ok - fm-turnend-guard-agy: returns {} when the fleet is empty or a healthy watcher owns the home
+ok - fm-turnend-guard-agy: non-normal terminationReason values pass through with {}
+ok - fm-turnend-guard-agy: the loop ceiling notifies once while supervision is needed, then passes through
+ok - fm-turnend-guard-agy: superseded park owner returns {}
+ok - fm-turnend-guard-agy: async rewake opts in via config/agy-async, registers once, ends turns at once, and defaults to synchronous park
+ok - fm-turnend-guard-agy: async rewake retries transient send failures and surfaces exhausted failures with re-register recovery
+ok - fm-turnend-guard-agy: async rewake delivers the last process-event source's queued result
+ok - fm-turnend-guard-agy: host-mode async rewake keeps supervision with the verified agy owner
+ok - session-lock: agy host delegate requires config/agy-async and the registration secret, never the discoverable owner pid and identity alone
+ok - fm-turnend-guard --agy & fm-turnend-guard-agy: bounded repair nag blocks 3 times then fails open with {}
+ok - fm-arm-pretool-check --agy: denies through the shared policy and allows ordinary commands
+warning: re-init: ignored --initial-branch=main
+ok - fm-cd-pretool-check --agy: denies persistent cd in primary, allows subshell cd, inert in worktree
+warning: re-init: ignored --initial-branch=main
+ok - fm-subagent-pretool-check --agy: denies invoke_subagent, allows observe-only tools, inert in worktree
+ok - session-lock & supervision model: agy ancestry, autoarm model, and supervision instructions verified
+FM_TEST_COMPLETE
+FM_TEST_END 2026-12-08T04:07:37Z tests/fm-agy-primary.test.sh exit=0 duration_ms=114945 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:07:37Z tests/fm-send-agy-confirm.test.sh family=unclassified expected_gate_skip=none
+ok - agy typed send: no not-submitted refusal on confirmed idle-to-busy
+ok - agy typed send: sleep log shows the confirm poll running to the late busy render
+ok - agy typed send: explicit FM_SEND_RETRIES=3 keeps the exit-1 verdict=unknown refusal
+ok - agy typed send: never-rendering busy footer still refuses with verdict=unknown
+ok - agy typed send: long-brief render (15th poll) still confirms idle-to-busy
+ok - claude typed send: late busy footer still refuses (agy budget is agy-scoped)
+FM_TEST_END 2026-12-08T04:07:48Z tests/fm-send-agy-confirm.test.sh exit=0 duration_ms=11357 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:07:48Z tests/fm-mail-check.test.sh family=watcher-wake-lock expected_gate_skip=none
+ok - fm-mail-check: help and usage plumbing
+ok - fm-mail-check: arm writes and binds, re-arm is idempotent, disarm removes
+ok - fm-mail-check: arm resolves a relative home into the shim
+ok - fm-mail-check: arm refuses a symlink at the shim path
+ok - fm-mail-check: arm refuses without the mail plane
+ok - fm-mail-check: a successful poll that surfaces new mail emits one wake line
+ok - fm-mail-check: a poll failure is reported once and re-reported after recovery
+ok - fm-mail-check: an unconfigured home is reported once, not every poll
+ok - fm-mail-check: a slow poll times out into a one-line report
+ok - fm-mail-check: the budget honors the home .env with env-wins, the watcher bound, and padded spellings
+ok - fm-mail-check: a rejected budget reports one line and keeps polling on the default
+ok - fm-mail-check: a fail-closed poll after a wake reports the failure, not the wake
+ok - fm-mail-check: a repeated status-4 fail-closed poll still wakes
+ok - fm-mail-check: a repeated status-2 stays-queued poll still wakes
+ok - fm-mail-check: a repeated failure that queued new mail still wakes
+ok - fm-mail-check: large repeated polls drain every reader without output noise
+ok - fm-mail-check: a repeated timeout still wakes
+ok - fm-mail-check: a repeated pre-wake heal failure stays silent
+ok - fm-mail-check: a missing mail plane is reported, not assumed
+FM_TEST_END 2026-12-08T04:08:16Z tests/fm-mail-check.test.sh exit=0 duration_ms=28256 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:08:16Z tests/fm-documentation-audiences.test.sh family=pure-contract-unit expected_gate_skip=none
+ok - documentation inventory classifies every maintained prose surface exactly once
+ok - classification, setup routing, and maintained-prose scope fail safely
+ok - required documentation owner pointers cannot silently disappear
+ok - local links resolve while dates, versions, commands, and incident prose remain semantically reviewed
+FM_TEST_END 2026-12-08T04:08:19Z tests/fm-documentation-audiences.test.sh exit=0 duration_ms=2207 gate_skip=false
+FM_TEST_BEGIN 2026-12-08T04:08:19Z tests/fm-dispatch-resolve.test.sh family=standalone expected_gate_skip=none
+ok - invalid preferred_provider: null
+ok - invalid preferred_provider: false
+ok - invalid preferred_provider: 42
+ok - invalid preferred_provider: []
+ok - invalid preferred_provider: {}
+ok - invalid preferred_provider: ""
+ok - invalid preferred_provider: "Codex"
+ok - invalid preferred_provider: "codex\\n"
+ok - invalid preferred_provider: " codex"
+ok - preferred provider: astra-82-claude-26
+ok - preferred provider: work-account
+ok - preferred provider: exhausted
+ok - preferred provider: unknown
+ok - preferred provider: unknown-one-known-one
+ok - preferred provider: claude-only
+ok - preferred provider: config-override
+ok - preferred provider: prose-why
+ok - preferred provider: absent
+ok - preferred provider: approval
+ok - preferred provider: tie
+ok - preferred provider: floor
+ok - absent key is off: one stderr line, exit 0, no network call
+ok - TYPESAFE_API_KEY= in .env activates the tool; environment and config overrides work
+ok - clear: one rule Choice request, key on the fd header only, spendPriority argmax over every candidate
+ok - TypeSafe base supports environment and .env overrides and rejects unsafe URLs before sending
+ok - OpenRouter clear uses the same output contract and keeps its key out of argv and child environments
+ok - OpenRouter ambiguous, malformed, HTTP, and missing-model paths are handled
+ok - mapping: a declared macos-keychain service and optional account become the lookup, and the key rides the fd header
+ok - precedence: environment, then .env, then the declared source, which is read only when needed
+ok - provider isolation: each provider reads only its own declared service, and a declaration never selects a provider
+ok - effective-home isolation: only the effective config directory's declaration is consulted
+ok - failure distinctions: off, a configuration error, and an unavailable source each read differently and send nothing
+ok - secret containment: the declared key is on no argv, in no output, environment, or file, and only on the fd header
+ok - capability probe: supported or unsupported, with no declaration read and no credential tool run
+ok - with no provider set, other providers' settings leave the original off line unchanged
+ok - systemone posts the unchanged request to its base URL with an optional fd-3 key
+ok - systemone configuration errors, never-send base URL, partial response, and transport failure are handled
+ok - openai maps the Choice request to the Decisions API and its answer back, key on fd 3 only
+ok - the never-send check runs on the final openai request body
+ok - openai malformed, partial, refused, ambiguous, HTTP, and transport paths return to normal intake
+ok - never-send list withholds the request on a match or a bad list, and never prints the value
+ok - rules snapshots and shell quoting preserve the profile protocol
+ok - quota_scope binds an agy candidate to its declared tier row
+ok - no-rule fallback, Agy, Gemini, and documented configurations resolve
+ok - ambiguous: confidence below the fixed floor hands the decision back
+ok - task record: every exit-0 outcome records its decision for data/<id>/brief.md, and exit 2 records none
+ok - task record: the configured data root, including FM_DATA_OVERRIDE, decides where the record goes
+ok - per-rule confidence floors fall to the most probable runner-up that clears its own floor
+ok - only the brief's task sections and scout tag reach the model, with a whole-brief fallback
+ok - escalate: a rule declared approval: captain never yields a profile
+ok - rule floor: known shortfall falls through while unavailable evidence escalates
+ok - declared provider and profile floor evidence are applied in code
+ok - nonnumeric spendPriority evidence is never ranked
+ok - partial and missing quota evidence remain eligible but unranked
+ok - provider-wide and exact quota rows combine into one limiting candidate
+ok - default: no rule matched resolves among the default profiles
+ok - tie: equal spendPriority never breaks by array order
+ok - no rankable candidate: the tool escalates instead of guessing
+ok - native Codex binds to codex-home before default, independently of Pi accounts and row order
+ok - Pi native adapters bind to codex-home with existing fallbacks and schema 5 compatibility
+ok - schema 6: each candidate binds to its account row; schema 5 is unchanged
+ok - quota evidence comes from one quota-axi --json read, and its failure is an error outcome
+ok - API, transport, and response failures are error outcomes with exit 0
+ok - configuration errors exit 2 before any network call
+ok - shared-quota opt-out: no quota snapshot, deterministic declared-order pick, opt-out stated on every candidate
+ok - shared-quota bypasses an unmet rule-level floor: the rule's own profile wins with no quota call
+ok - shared-quota bypasses an unmet profile-level floor: the first declared profile wins with no quota call
+ok - shared-quota keeps preferred_provider narrowing: the preferred family wins in declared order with no quota call
+ok - shared_quota false keeps the unchanged quota-ranked behavior
+# all fm-dispatch-resolve tests passed
+FM_TEST_END 2026-12-08T04:09:05Z tests/fm-dispatch-resolve.test.sh exit=0 duration_ms=46272 gate_skip=false
+FM_TEST_SUMMARY total=7 failed=1 skipped_gate=0 duration_ms=280431
+FM_TEST_SUMMARY_FAMILY family=pr-forge count=1 duration_ms=58313 failed=0
+FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=2 duration_ms=20986 failed=1
+FM_TEST_SUMMARY_FAMILY family=standalone count=1 duration_ms=46272 failed=0
+FM_TEST_SUMMARY_FAMILY family=unclassified count=1 duration_ms=11357 failed=0
+FM_TEST_SUMMARY_FAMILY family=watcher-wake-lock count=2 duration_ms=143201 failed=0
+FM_TEST_SLOWEST rank=1 script=tests/fm-agy-primary.test.sh duration_ms=114945
+FM_TEST_SLOWEST rank=2 script=tests/fm-bitbucket.test.sh duration_ms=58313
+FM_TEST_SLOWEST rank=3 script=tests/fm-dispatch-resolve.test.sh duration_ms=46272
+FM_TEST_SLOWEST rank=4 script=tests/fm-mail-check.test.sh duration_ms=28256
+FM_TEST_SLOWEST rank=5 script=tests/fm-agy-harness.test.sh duration_ms=18779
+FM_TEST_SLOWEST rank=6 script=tests/fm-send-agy-confirm.test.sh duration_ms=11357
+FM_TEST_SLOWEST rank=7 script=tests/fm-documentation-audiences.test.sh duration_ms=2207
+fm-test-run: wrote timing artifact: ~/.no-mistakes/evidence/01M99V29XXRW9X2ZGBETY5TAJA/turn2/suite-rest-timings.json

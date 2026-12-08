@@ -1,0 +1,247 @@
+[
+  {
+    "scenario": "dotenv-file",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-file",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-env-wins",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "dotenv-env-wins",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279c420216dc8083feb514dccd257fe/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "POST",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5/merge",
+    "auth_matches_synthetic_credentials": true,
+    "body": {
+      "merge_strategy": "squash",
+      "close_source_branch": false
+    }
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-green",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/8b3933920279",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/ec2fdafaed1e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/ec2fdafaed1e",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-mismatch",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/ec2fdafaed1e9a9609352c73efebb4a5b3ef1ad8/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/507ee2ccde68",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/507ee2ccde68",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/507ee2ccde687e95c38704d7afc31f8b0860eb2a/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-drift",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/dddddddddddd",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-red",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-red",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/371215970879",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-red",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/pullrequests/5",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-red",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/371215970879",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "bb-red",
+    "host": "api.bitbucket.org",
+    "method": "GET",
+    "path": "/2.0/repositories/lab/fork/commit/37121597087998a4fd27815aa6f5efcafa6881a9/statuses?pagelen=100",
+    "auth_matches_synthetic_credentials": true
+  },
+  {
+    "scenario": "gh-superseded",
+    "host": "api.github.com",
+    "method": "POST",
+    "path": "/graphql",
+    "query": "\n\tquery PullRequestByNumber($owner: String!, $repo: String!, $pr_number: Int!) {\n\t\trepository(owner: $owner, name: $repo) {\n\t\t\tpullRequest(number: $pr_number) {headRefOid,id,number}\n\t\t}\n\t}",
+    "variables": {
+      "owner": "lab",
+      "pr_number": 5,
+      "repo": "fork"
+    }
+  },
+  {
+    "scenario": "gh-superseded",
+    "host": "api.github.com",
+    "method": "POST",
+    "path": "/graphql",
+    "query": "\n\tquery PullRequestByNumber($owner: String!, $repo: String!, $pr_number: Int!) {\n\t\trepository(owner: $owner, name: $repo) {\n\t\t\tpullRequest(number: $pr_number) {state,isDraft,mergeable,mergeStateStatus,headRefOid,baseRefName,statusCheckRollup: commits(last: 1) {nodes {commit {statusCheckRollup {contexts(first:100) {nodes {__typename...on StatusContext {context,state,targetUrl,createdAt,description},...on CheckRun {name,checkSuite{workflowRun{workflow{name}}},status,conclusion,startedAt,completedAt,detailsUrl}},pageInfo{hasNextPage,endCursor}}}}}},id,number}\n\t\t}\n\t}",
+    "variables": {
+      "owner": "lab",
+      "pr_number": 5,
+      "repo": "fork"
+    }
+  }
+]

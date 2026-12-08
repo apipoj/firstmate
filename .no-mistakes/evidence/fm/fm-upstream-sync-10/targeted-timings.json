@@ -1,0 +1,70 @@
+{
+  "families": [
+    {
+      "count": 2,
+      "duration_ms": 470672,
+      "failed": 1,
+      "name": "pr-forge"
+    },
+    {
+      "count": 1,
+      "duration_ms": 74733,
+      "failed": 1,
+      "name": "pure-contract-unit"
+    },
+    {
+      "count": 1,
+      "duration_ms": 28504,
+      "failed": 0,
+      "name": "watcher-wake-lock"
+    }
+  ],
+  "finished_at": "2026-12-08T03:46:35Z",
+  "run_id": "fm-test-run-1796701021050-39148",
+  "scripts": [
+    {
+      "duration_ms": 50450,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "pr-forge",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-bitbucket.test.sh"
+    },
+    {
+      "duration_ms": 74733,
+      "exit": 1,
+      "expected_gate_skip": "none",
+      "family": "pure-contract-unit",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-agy-harness.test.sh"
+    },
+    {
+      "duration_ms": 420222,
+      "exit": 124,
+      "expected_gate_skip": "none",
+      "family": "pr-forge",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-pr-merge.test.sh"
+    },
+    {
+      "duration_ms": 28504,
+      "exit": 0,
+      "expected_gate_skip": "none",
+      "family": "watcher-wake-lock",
+      "gate_skip": false,
+      "gate_skip_reason": "",
+      "path": "tests/fm-mail-check.test.sh"
+    }
+  ],
+  "selection": "scripts;jobs=1",
+  "started_at": "2026-12-08T03:37:01Z",
+  "summary": {
+    "duration_ms": 574085,
+    "failed": 2,
+    "skipped_gate": 0,
+    "total": 4
+  }
+}

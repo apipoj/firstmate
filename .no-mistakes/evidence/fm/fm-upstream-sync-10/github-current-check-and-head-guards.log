@@ -1,0 +1,132 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live-github/gh-superseded/home
+{run-worktree}/.test-phase/live-github/gh-superseded/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live-github/gh-superseded/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/project worktree add -q -b worker {run-worktree}/.test-phase/live-github/gh-superseded/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/worker rev-parse HEAD
+6bc48b1ae14bb708c2aae6568e860e07d3aaf124
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-superseded/worker update-ref refs/remotes/origin/main 6bc48b1ae14bb708c2aae6568e860e07d3aaf124
+[exit=0]
+$ gh config get http_unix_socket
+{run-worktree}/.v.sock
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://github.com/lab/fork/pull/5 --expected-head 6bc48b1ae14bb708c2aae6568e860e07d3aaf124
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://github.com/lab/fork/pull/5 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 6bc48b1ae14bb708c2aae6568e860e07d3aaf124
+verified: https://github.com/lab/fork/pull/5 is merged (state=MERGED, merged=true, isInMergeQueue=false)
+[exit=0]
+Observed: real gh against localhost API: mode=superseded, merge writes=1.
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live-github/gh-current-failure/home
+{run-worktree}/.test-phase/live-github/gh-current-failure/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live-github/gh-current-failure/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-current-failure/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-current-failure/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-current-failure/project worktree add -q -b worker {run-worktree}/.test-phase/live-github/gh-current-failure/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-current-failure/worker rev-parse HEAD
+c733dde99652e808dae5fcb1a657792d40c9b402
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-current-failure/worker update-ref refs/remotes/origin/main c733dde99652e808dae5fcb1a657792d40c9b402
+[exit=0]
+$ gh config get http_unix_socket
+{run-worktree}/.v.sock
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://github.com/lab/fork/pull/5 --expected-head c733dde99652e808dae5fcb1a657792d40c9b402
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://github.com/lab/fork/pull/5
+  - check 'CI' is not green
+error: these checks are not green: CI
+[exit=1]
+Observed: real gh against localhost API: mode=current-failure, merge writes=0.
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live-github/gh-head-mismatch/home
+{run-worktree}/.test-phase/live-github/gh-head-mismatch/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live-github/gh-head-mismatch/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-head-mismatch/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-head-mismatch/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-head-mismatch/project worktree add -q -b worker {run-worktree}/.test-phase/live-github/gh-head-mismatch/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-head-mismatch/worker rev-parse HEAD
+76e909c188a55fdafb22f14c677649dd890c5799
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-head-mismatch/worker update-ref refs/remotes/origin/main 76e909c188a55fdafb22f14c677649dd890c5799
+[exit=0]
+$ gh config get http_unix_socket
+{run-worktree}/.v.sock
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://github.com/lab/fork/pull/5 --expected-head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://github.com/lab/fork/pull/5
+  - the live head is "76e909c188a55fdafb22f14c677649dd890c5799", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+[exit=1]
+Observed: real gh against localhost API: mode=head-mismatch, merge writes=0.
+$ bash bin/fm-lab-home.sh create {run-worktree}/.test-phase/live-github/gh-push-race/home
+{run-worktree}/.test-phase/live-github/gh-push-race/home
+[exit=0]
+$ git init -q -b main {run-worktree}/.test-phase/live-github/gh-push-race/project
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-push-race/project add demo.txt
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-push-race/project commit -qm fixture
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-push-race/project worktree add -q -b worker {run-worktree}/.test-phase/live-github/gh-push-race/worker
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-push-race/worker rev-parse HEAD
+2ab0c0a31c08e604fb616ad9a218fbd3858d316a
+[exit=0]
+$ git -C {run-worktree}/.test-phase/live-github/gh-push-race/worker update-ref refs/remotes/origin/main 2ab0c0a31c08e604fb616ad9a218fbd3858d316a
+[exit=0]
+$ gh config get http_unix_socket
+{run-worktree}/.v.sock
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://github.com/lab/fork/pull/5 --expected-head 2ab0c0a31c08e604fb616ad9a218fbd3858d316a
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://github.com/lab/fork/pull/5 is open and mergeable, with every unwaived required check reported and every unwaived check green at head 2ab0c0a31c08e604fb616ad9a218fbd3858d316a
+GraphQL: Head branch was modified. Review and try the merge again.
+error: GitHub merge outcome was not successful: state=OPEN, merged=false, isInMergeQueue=false
+[exit=1]
+Observed: real gh against localhost API: mode=push-race, merge writes=0.

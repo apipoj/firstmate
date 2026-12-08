@@ -1,0 +1,89 @@
+Surface: actual Firstmate scripts, real git/curl/gh; loopback-only synthetic forge service. No real accounts or harnesses.
+
+$ bash bin/fm-lab-home.sh create /tmp/fm-live.SgMfeN/live-all/bb-mismatch/home
+/tmp/fm-live.SgMfeN/live-all/bb-mismatch/home
+[exit=0]
+$ git init -q -b main /tmp/fm-live.SgMfeN/live-all/bb-mismatch/project
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-mismatch/project add demo.txt
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-mismatch/project commit -qm fixture
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-mismatch/project worktree add -q -b worker /tmp/fm-live.SgMfeN/live-all/bb-mismatch/worker
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-mismatch/worker rev-parse HEAD
+6560c0b065f660cb411a5d77cff4fce0b6042df0
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-mismatch/worker update-ref refs/remotes/origin/main 6560c0b065f660cb411a5d77cff4fce0b6042df0
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://bitbucket.org/lab/fork/pull-requests/5
+  - the live head is "6560c0b065f660cb411a5d77cff4fce0b6042df0", not the expected head bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+[exit=1]
+Observed: refused and localhost forge received zero merge POSTs.
+$ bash bin/fm-lab-home.sh create /tmp/fm-live.SgMfeN/live-all/bb-drift/home
+/tmp/fm-live.SgMfeN/live-all/bb-drift/home
+[exit=0]
+$ git init -q -b main /tmp/fm-live.SgMfeN/live-all/bb-drift/project
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-drift/project add demo.txt
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-drift/project commit -qm fixture
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-drift/project worktree add -q -b worker /tmp/fm-live.SgMfeN/live-all/bb-drift/worker
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-drift/worker rev-parse HEAD
+28a4cc3ab02a9e4aebfb62119ed7dc63c7e8a76a
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-drift/worker update-ref refs/remotes/origin/main 28a4cc3ab02a9e4aebfb62119ed7dc63c7e8a76a
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head 28a4cc3ab02a9e4aebfb62119ed7dc63c7e8a76a
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+verified: https://bitbucket.org/lab/fork/pull-requests/5 is open and not a draft, with 1 successful build status(es) at head 28a4cc3ab02a9e4aebfb62119ed7dc63c7e8a76a
+error: the head of https://bitbucket.org/lab/fork/pull-requests/5 moved from the verified 28a4cc3ab02a9e4aebfb62119ed7dc63c7e8a76a to dddddddddddddddddddddddddddddddddddddddd before the merge; nothing was merged
+[exit=1]
+Observed: refused and localhost forge received zero merge POSTs.
+$ bash bin/fm-lab-home.sh create /tmp/fm-live.SgMfeN/live-all/bb-red/home
+/tmp/fm-live.SgMfeN/live-all/bb-red/home
+[exit=0]
+$ git init -q -b main /tmp/fm-live.SgMfeN/live-all/bb-red/project
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-red/project add demo.txt
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-red/project commit -qm fixture
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-red/project worktree add -q -b worker /tmp/fm-live.SgMfeN/live-all/bb-red/worker
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-red/worker rev-parse HEAD
+8f1227d34dd98558a58ee51c79f9461c312b4e22
+[exit=0]
+$ git -C /tmp/fm-live.SgMfeN/live-all/bb-red/worker update-ref refs/remotes/origin/main 8f1227d34dd98558a58ee51c79f9461c312b4e22
+[exit=0]
+$ bash bin/fm-pr-merge.sh task-lab https://bitbucket.org/lab/fork/pull-requests/5 --expected-head 8f1227d34dd98558a58ee51c79f9461c312b4e22
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+armed: state/task-lab.check.sh
+error: refusing to merge https://bitbucket.org/lab/fork/pull-requests/5
+  - build status "pipeline" is FAILED at head 8f1227d34dd98558a58ee51c79f9461c312b4e22, not SUCCESSFUL
+[exit=1]
+Observed: refused and localhost forge received zero merge POSTs.

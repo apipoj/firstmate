@@ -1,0 +1,35 @@
+{
+  "live_scenarios": [
+    {
+      "name": "credential-resolution",
+      "result": "pass"
+    },
+    {
+      "name": "bitbucket-green-merge",
+      "result": "pass"
+    },
+    {
+      "name": "bitbucket-head-and-check-guards",
+      "result": "pass"
+    },
+    {
+      "name": "github-current-check-and-head-guards",
+      "result": "pass"
+    },
+    {
+      "name": "agy-trust-scope",
+      "result": "pass"
+    }
+  ],
+  "initial_runner_exit": 1,
+  "initial_setup_issues": [
+    "agy temporary root inside repository rejected secondmate fixture",
+    "PR-merge subject exceeded initial 420-second bound"
+  ],
+  "retry_runner_exit": 0,
+  "scratch_removed": true,
+  "local_servers_stopped": true,
+  "fixture_processes": [],
+  "git_status": "",
+  "source_or_permanent_test_changes": false
+}
