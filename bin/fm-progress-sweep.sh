@@ -8,7 +8,7 @@
 # (bin/fm-watch.sh) turns each orphan into a `check: progress-orphan` wake in a
 # home with the opt-in config/progress-sweep flag.
 #
-# It is a pure read of structured state only, and never parses prose:
+# It reads structured state only, and never parses prose:
 #   - this home's backlog rows, through bin/fm-tasks-axi.sh `list` and `ready`
 #     (state, kind, repo, blocked, held, hold_kind - never a title or body);
 #   - state/<id>.meta (kind, yolo, remote_host, the recorded endpoint);
@@ -27,7 +27,8 @@
 #     quota-provider perspective, so the sweep makes no network call;
 #   - file modification times of the status log, task record, and steering
 #     inbox, which bound the grace window.
-# It writes nothing.
+# It makes no backlog transitions or worker-control calls. Its current-state
+# dependency retains bin/fm-crew-state.sh's documented side effects.
 #
 # Typed reasons an In-flight row is progressing, checked in this order:
 #   blocked-by      an open blocked-by edge on an open item

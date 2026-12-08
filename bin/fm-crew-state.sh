@@ -225,10 +225,10 @@
 #      classified by step 4. Backends with no classifier keep reading a failed
 #      capture as gone. The fallback's own comment owns the per-verdict rules.
 #
-# Read-only apart from bin/fm-dod-lib.sh's local-only done-head latch, which
-# runs only for a Codex pane when config/done-head-latch is set. Always
-# exits 0 on a successful read regardless of state; exit 2 only on a usage
-# error (no id).
+# A current-state read may record bin/fm-dod-lib.sh's local-only done head
+# when accepting a status-log done claim, including the opt-in Codex path.
+# Otherwise read-only. Always exits 0 on a successful read regardless of
+# state; exit 2 only on a usage error (no id).
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

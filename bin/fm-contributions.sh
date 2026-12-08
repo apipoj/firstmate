@@ -75,8 +75,8 @@
 # retried once when that bound still has time. Other failures are reported
 # immediately, including a 404, which is how a lost login reads on a private
 # repository. A pull observation has three
-# dependent waves: core, six independent reads (seven when FM_CONTRIBUTIONS_REPLY_AGE
-# is set), then the closing head read;
+# dependent waves: core, six independent reads (seven when either reminder
+# setting below is enabled), then the closing head read;
 # an issue has two waves. Before starting a URL, poll reserves the smaller of
 # the effective budget and 15 seconds for those waves. For forge reads, poll
 # starts with the oldest scheduling timestamp and breaks ties by URL.
@@ -148,8 +148,8 @@
 # A crash after enqueue can duplicate a wake but cannot consume the pending signal.
 #
 # An unanswered condition holds per owned open pull request when the latest
-# comment, review or review-thread reply from someone other than our own
-# account is newer than our latest reply on that PR (or our latest push after
+# admitted maintainer or configured review-bot comment, review or review-thread
+# reply is newer than our latest reply on that PR (or our latest push after
 # it). While that condition holds, poll wakes firstmate after a re-raise
 # interval (opt-in; off unless FM_CONTRIBUTIONS_RERAISE_INTERVAL or
 # config/contribution-reraise-interval is set; 0 or off disables), even if an
@@ -167,10 +167,12 @@
 # "check: contributions <task> <key> unanswered <url> <author> <age>".
 #
 # Re-raising unanswered review threads is opt-in. Unless
-# FM_CONTRIBUTIONS_REPLY_AGE is set to a positive number of seconds, poll makes
-# no review-thread read, tracks no threads and raises no "unanswered" signal,
-# and records carry no threads[] entry. arm copies a set value into the
-# generated check, as it does FM_CONTRIBUTIONS_BUDGET, so the watcher honors it.
+# FM_CONTRIBUTIONS_REPLY_AGE is set to a positive number of seconds, poll tracks
+# no threads[] reminder state and raises no review-thread reminder. Poll still
+# reads thread resolution when pull-request reminders are enabled; with both
+# reminder settings off, it makes no review-thread read. arm copies a set
+# reply-age value into the generated check, as it does FM_CONTRIBUTIONS_BUDGET,
+# so the watcher honors it.
 # arm also resolves FM_CONFIG_OVERRIDE against its working directory and embeds
 # the absolute effective config directory, so later polls keep the same bot
 # allowlist regardless of their working directory or ambient override.

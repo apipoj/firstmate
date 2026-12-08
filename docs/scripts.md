@@ -65,7 +65,7 @@ The shared no-mistakes gate lifecycle boundary is summarized in [architecture.md
 | [`fm-agy-rewake.sh`](../bin/fm-agy-rewake.sh) | Deliver opt-in background supervision wakes to an Antigravity primary conversation |
 | `fm-turnend-guard.sh`    | Shared primary turn-end guard predicate so no turn ends blind (docs/turnend-guard.md) |
 | `fm-turnend-guard-grok.sh` | Grok Stop-hook adapter for the primary turn-end guard                              |
-| `fm-progress-sweep.sh`   | Read-only predicate naming this home's backlog items that are idle with no typed reason, for the heartbeat's `progress-orphan` wakes in a home with `config/progress-sweep` |
+| [`fm-progress-sweep.sh`](../bin/fm-progress-sweep.sh) | Identify orphaned backlog items for the opt-in [heartbeat progress sweep](configuration.md#heartbeat-progress-sweep-configprogress-sweep) |
 | `fm-kimi-turnend-hook.sh` | Surgically install or remove Kimi's guarded global crew turn-end hook                |
 | `fm-arm-pretool-check.sh` | Stable PreToolUse transport for the watcher-arm command policy (docs/arm-pretool-check.md) |
 | `fm-arm-command-policy.mjs` | Semantic owner of the watcher-arm PreToolUse policy (docs/arm-pretool-check.md)   |
